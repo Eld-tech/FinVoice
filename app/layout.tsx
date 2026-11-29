@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://finvoice-app.vercel.app"),
   applicationName: "FinVoice",
   title: "FinVoice - Assistant financier intelligent",
   description:
@@ -22,6 +23,29 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "default",
     title: "FinVoice",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "FinVoice",
+    title: "FinVoice - Assistant financier intelligent",
+    description:
+      "Gérez vos finances, vos ventes et vos dépenses simplement, même hors ligne.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "FinVoice - Gérez, Analysez, Progressez",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FinVoice - Assistant financier intelligent",
+    description:
+      "Gérez vos finances, vos ventes et vos dépenses simplement, même hors ligne.",
+    images: ["/opengraph-image.png"],
   },
 };
 
