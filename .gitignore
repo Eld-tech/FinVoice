@@ -39,3 +39,28 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Firebase local files
+.firebase/
+
+# Local audit reports
+audit-report.json
+public/sw*
+
+# FinVoice local backups
+*.backup
+*.backup-*
+*.bak
+
+# Generated static export
+/out/
+
+# Firebase local project configuration
+.firebaserc
+.firebase/
+
+# Generated reports
+/audit-report.json
+
+# Local temporary files
+*.log
