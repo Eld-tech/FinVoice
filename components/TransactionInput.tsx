@@ -82,13 +82,13 @@ export default function TransactionInput({ onProcessInput, isProcessing }: Trans
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
+    <div className="surface-card relative overflow-hidden rounded-3xl p-5 sm:p-7">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-base font-bold tracking-tight text-[#101c36]">
           <Sparkles className="w-4 h-4 text-emerald-600" />
           Enregistrer une vente ou dépense (Voix / Texte)
         </h2>
-        <span className="text-xs text-slate-500">Devise : FCFA (XOF)</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-bold tracking-wide text-slate-500">FCFA · XOF</span>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
@@ -98,16 +98,16 @@ export default function TransactionInput({ onProcessInput, isProcessing }: Trans
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Ex: J'ai vendu 2 cartons de savon à 12 000 FCFA..."
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 pr-12 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-5 py-4 pr-14 text-sm text-slate-900 shadow-inner shadow-slate-900/[0.02] transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
             disabled={isProcessing}
           />
           <button
             type="button"
             onClick={toggleVoiceRecording}
             title="Dicter au micro"
-            className={`absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg transition-colors ${
+            className={`absolute right-3 top-1/2 -translate-y-1/2 rounded-xl p-2.5 transition-colors ${
               isListening
-                ? "bg-red-100 text-red-600 animate-pulse"
+                ? "bg-rose-100 text-rose-600 animate-pulse"
                 : "text-slate-500 hover:bg-slate-200 hover:text-slate-800"
             }`}
           >
@@ -118,7 +118,7 @@ export default function TransactionInput({ onProcessInput, isProcessing }: Trans
         <button
           type="submit"
           disabled={!text.trim() || isProcessing}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50 transition-all cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-600/25 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isProcessing ? (
             <>
@@ -136,14 +136,14 @@ export default function TransactionInput({ onProcessInput, isProcessing }: Trans
 
       {voiceError && <p className="mt-2 text-xs text-amber-600">{voiceError}</p>}
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-2">
         <span className="text-xs text-slate-400">Exemples rapides :</span>
         {QUICK_EXAMPLES.map((example) => (
           <button
             key={example}
             type="button"
             onClick={() => setText(example)}
-            className="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-[11px] font-medium text-slate-500 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
           >
             {example}
           </button>
