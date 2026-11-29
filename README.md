@@ -29,7 +29,7 @@ Requirements: Node.js and npm.
 
 Clone the repository:
 
-    git clone https://github.com/YOUR_USERNAME/FinVoice.git
+    git clone https://github.com/Eld-tech/FinVoice.git
     cd FinVoice
     npm install
     npm run dev
